@@ -28,6 +28,10 @@ metadata:
 spec:
   secretName: frick-leopaska-tls
   dnsNames: [frick.leopaska.xyz]
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+    rotationPolicy: Always
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
