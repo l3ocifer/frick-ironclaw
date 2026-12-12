@@ -35,14 +35,15 @@ paths = [
   '''^scripts/(telegram_smoke|live-canary)/''',
   '''^\.github/workflows/''',
 ]
+# Scope case folding so the uppercase identifier rule stays case-sensitive.
 regexes = [
-  '''(?i)example[_-]?(api[_-]?)?key''',
-  '''(?i)dummy[_-]?(secret|token|password)''',
-  '''(?i)changeme''',
-  '''(?i)REDACTED''',
-  '''(?i)<your[_-].+>''',
-  '''(?i)<paste[_-].+>''',
-  '''(?i)PUT[_-]YOUR[_-]''',
+  '''(?i:example[_-]?(api[_-]?)?key)''',
+  '''(?i:dummy[_-]?(secret|token|password))''',
+  '''(?i:changeme)''',
+  '''(?i:REDACTED)''',
+  '''(?i:<your[_-].+>)''',
+  '''(?i:<paste[_-].+>)''',
+  '''(?i:PUT[_-]YOUR[_-])''',
   # Env-var names / code identifiers misread as secrets.
   '''^[A-Z][A-Z0-9_]*$''',
   # RFC 7617 / docs sample creds and well-known test vectors.
