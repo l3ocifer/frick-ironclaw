@@ -3,6 +3,16 @@
 Track non-additive changes. Additive changes under `homelab/` don't
 need entries.
 
+## Runtime pin (December 2026)
+
+The image consumes [IronClaw 1.4.1](https://github.com/nearai/ironclaw/releases/tag/ironclaw-v1.4.1).
+The amd64 binary and five matching profile and startup files must pass SHA-256 checks.
+Refresh the archive, peeled commit, build assertion, image label and digest list together.
+The upstream source snapshot in this fork does not determine the running version.
+Port local runtime patches explicitly before introducing any. Verify the worker-only route
+and the operator's config on an isolated database copy before reactivation. Keep the
+Deployment at zero on rollback. Never downgrade a database by reverting the binary.
+
 ## Active patches
 
 None. Both former patches were retired by the 2026-07-26 Reborn adoption

@@ -57,6 +57,7 @@ env_user_id_var = "IRONCLAW_REBORN_WEBUI_USER_ID"
 # rejected at validation.
 [llm.default]
 provider_id = "openai_compatible"
-model = "chat"
+# Defer on worker failure. Verify scoped key access before resuming.
+model = "worker-thebeast-private-agent"
 api_key_env = "LLM_API_KEY"
 base_url = "http://litellm.inference.svc.cluster.local:4000/v1"
