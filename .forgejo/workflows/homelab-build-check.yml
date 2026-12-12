@@ -28,7 +28,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Verify revision and build the homelab image without pushing
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -41,6 +41,7 @@ jobs:
           # Fall back to a full build for a deeper branch or an explicit dispatch.
           if [ "$GITHUB_EVENT_NAME" = pull_request ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
             if git diff --quiet "$BASE_SHA" HEAD -- . ':(exclude).gitleaks.toml' ':(exclude)docs/**' ':(exclude)*.md' \
+                ':(exclude).forgejo/workflows/labeler.yml' \
                 ':(exclude).forgejo/workflows/secret-scan.yml' \
                 ':(exclude).forgejo/workflows/homelab-build-check.yml'; then
               echo "Verified the PR head. Only documentation or PR checks changed."
